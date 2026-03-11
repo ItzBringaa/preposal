@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>for Isra 🌹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: #0d0608;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 1.4s ease;
+      position: relative;
+    }
+
+    body.light-theme {
+      background: linear-gradient(135deg, #fff0f8 0%, #ffe6f5 40%, #ffd6ee 100%);
+    }
+
+    /* ---- particle canvas ---- */
+    #particleCanvas {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ---- card ---- */
+    .card {
+      position: relative; z-index: 10;
+      width: min(92vw, 540px);
+      text-align: center;
+      padding: 2.8rem 2.2rem 2.4rem;
+      border-radius: 32px;
+      background: rgba(18, 8, 12, 0.93);
+      box-shadow:
+        0 0 0 1.5px rgba(200,90,120,0.3),
+        0 32px 64px rgba(0,0,0,0.85),
+        inset 0 1px 0 rgba(255,170,200,0.1);
+      backdrop-filter: blur(14px);
+      transition: background 1s, box-shadow 1s;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 8%; right: 8%; height: 2px;
+      background: linear-gradient(90deg, transparent, #e8567a, #f5c842, #e8567a, transparent);
+      opacity: 0.55; border-radius: 99px;
+    }
+
+    body.light-theme .card {
+      background: rgba(255, 248, 254, 0.97);
+      box-shadow:
+        0 0 0 2px rgba(232,86,122,0.22),
+        0 32px 64px rgba(200,50,100,0.22),
+        inset 0 1px 0 rgba(255,255,255,0.95);
+    }
+
+    /* ===== SCREEN 1 ===== */
+    #initialScreen { animation: fadeUp 1.2s ease both; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    .intro-rose {
+      font-size: 5.8rem; line-height: 1;
+      margin-bottom: 1.4rem; display: block;
+      filter: drop-shadow(0 0 22px rgba(200,70,100,0.55));
+      animation: roseBreath 4.5s ease-in-out infinite;
+    }
+
+    @keyframes roseBreath {
+      0%,100% { transform:scale(1) rotate(-4deg); filter:drop-shadow(0 0 18px rgba(200,70,100,0.4)); }
+      50%     { transform:scale(1.09) rotate(4deg); filter:drop-shadow(0 0 34px rgba(240,100,140,0.75)); }
+    }
+
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 5.5vw, 2.25rem);
+      font-weight: 700; color: #c9a0b2;
+      letter-spacing: 0.03em; margin-bottom: 0.85rem; line-height: 1.3;
+    }
+
+    .intro-sub {
+      font-size: 1.08rem; font-style: italic;
+      color: #7a5c6a; margin-bottom: 2.5rem; line-height: 1.75;
+    }
+
+    .open-btn {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      background: linear-gradient(135deg, #3c1e2a 0%, #5a2b3c 100%);
+      border: 1.5px solid rgba(200,100,140,0.38);
+      font-family: 'Lora', serif; font-size: 1.2rem; font-weight: 600;
+      color: #f0ccd8; padding: 1.1rem 2.4rem; border-radius: 99px;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.3s;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55), 0 2px 0 rgba(200,100,130,0.28);
+      width: 100%; max-width: 370px; justify-content: center;
+      letter-spacing: 0.03em;
+    }
+    .open-btn:hover  { background: linear-gradient(135deg, #4d2537 0%, #6e2f46 100%); }
+    .open-btn:active { transform:translateY(3px); box-shadow:0 4px 12px rgba(0,0,0,0.5); }
+
+    .hint-text {
+      margin-top: 1.5rem; font-size: 0.88rem; color: #5a3d47;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ===== SCREEN 2 ===== */
+    #proposalScreen { animation: popIn 0.7s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+    @keyframes popIn {
+      from { opacity:0; transform:scale(0.82); }
+      to   { opacity:1; transform:scale(1); }
+    }
+
+    .proposal-question {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5.5vw, 2.45rem);
+      font-weight: 700; color: #c03060; line-height: 1.35;
+      margin-bottom: 0.5rem;
+    }
+
+    body.light-theme .proposal-question { color: #ad2750; }
+
+    .proposal-name {
+      display: inline-block;
+      background: linear-gradient(135deg, #e8567a, #e89ab8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; font-style: italic;
+    }
+
+    .sparkle-row {
+      font-size: 1.75rem; margin: 0.7rem 0 1.3rem;
+      letter-spacing: 0.08em;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity:0.7; transform:scale(1); }
+      50%      { opacity:1;   transform:scale(1.07); }
+    }
+
+    /* game area */
+    .button-game {
+      position: relative; min-height: 190px; width: 100%;
+      margin: 1rem 0 1.1rem; border-radius: 24px;
+      background: rgba(255,210,235,0.1);
+      border: 1px solid rgba(232,86,122,0.14);
+    }
+
+    body.light-theme .button-game {
+      background: rgba(255,210,235,0.3);
+      border-color: rgba(232,86,122,0.18);
+    }
+
+    .yes-btn-static {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-145%, -50%);
+      background: linear-gradient(145deg, #f06282, #e02858);
+      border: 2px solid rgba(255,255,255,0.45);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: white;
+      padding: 0.9rem 1.9rem; border-radius: 99px;
+      box-shadow: 0 6px 20px rgba(200,30,70,0.52), 0 3px 0 #801830;
+      cursor: pointer;
+      transition: filter 0.15s, transform 0.1s, box-shadow 0.1s;
+      min-width: 130px; z-index: 10;
+    }
+    .yes-btn-static:hover  { filter:brightness(1.12); }
+    .yes-btn-static:active {
+      transform: translate(-145%, calc(-50% + 4px));
+      box-shadow: 0 2px 10px rgba(200,30,70,0.4);
+    }
+
+    .no-btn-dodging {
+      position: absolute; left: 70%; top: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(145deg, #38202e, #4e2e40);
+      border: 1.5px solid rgba(180,140,160,0.28);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: #c8a0b2;
+      padding: 0.9rem 1.9rem; border-radius: 99px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.52);
+      cursor: pointer;
+      transition: left 0.22s cubic-bezier(0.34,1.56,0.64,1),
+                  top  0.22s cubic-bezier(0.34,1.56,0.64,1),
+                  background 0.3s, color 0.3s;
+      min-width: 130px; z-index: 20;
+      word-break: break-word; white-space: normal; line-height: 1.25;
+    }
+
+    body.light-theme .no-btn-dodging {
+      background: linear-gradient(145deg, #cc7890, #b05070);
+      color: white;
+      border-color: rgba(255,255,255,0.38);
+      box-shadow: 0 6px 16px rgba(140,30,70,0.28);
+    }
+
+    .no-btn-dodging.final-yes {
+      background: linear-gradient(145deg, #f06282, #e02858) !important;
+      color: white !important;
+      border-color: rgba(255,255,255,0.5) !important;
+      box-shadow: 0 6px 20px rgba(200,30,70,0.5) !important;
+    }
+
+    .counter-message {
+      font-size: 1rem; font-style: italic; color: #b05070;
+      min-height: 1.6em; letter-spacing: 0.02em;
+      transition: opacity 0.3s;
+    }
+
+    body.light-theme .counter-message { color: #962848; }
+
+    /* ===== CONGRATS ===== */
+    #congratsDiv { animation: congratsPop 0.85s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+    @keyframes congratsPop {
+      from { opacity:0; transform:scale(0.65) rotate(-5deg); }
+      to   { opacity:1; transform:scale(1) rotate(0); }
+    }
+
+    .congrats-emoji-row {
+      font-size: 3.2rem; margin-bottom: 0.9rem;
+      animation: bounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(-10px); }
+    }
+
+    .congrats-big {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 9vw, 4rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #e8567a, #f5c842, #e8567a);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 2.2s linear infinite;
+      line-height: 1.15; margin-bottom: 0.4rem;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .congrats-sub {
+      font-size: 1.3rem; color: #c03060;
+      margin: 0.4rem 0 0.9rem; font-style: italic;
+    }
+
+    body.light-theme .congrats-sub { color: #a02848; }
+
+    .congrats-msg {
+      font-size: 0.98rem; line-height: 1.75; color: #9a6070;
+      max-width: 340px; margin: 0 auto 1.1rem;
+    }
+
+    body.light-theme .congrats-msg { color: #7a3e52; }
+
+    .congrats-rings {
+      font-size: 2.6rem; margin-top: 0.7rem;
+      animation: spin3d 4s linear infinite;
+    }
+
+    @keyframes spin3d {
+      0%   { transform:rotateY(0deg); }
+      100% { transform:rotateY(360deg); }
+    }
+
+    /* util */
+    .hidden { display: none !important; }
+
+    @media (max-width: 380px) {
+      .card { padding: 2rem 1.3rem 1.8rem; }
+      .button-game { min-height: 158px; }
+      .yes-btn-static, .no-btn-dodging { min-width: 108px; padding: 0.75rem 1.4rem; font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="card" id="mainCard">
+
+    <!-- SCREEN 1 -->
+    <div id="initialScreen">
+      <span class="intro-rose">🌹</span>
+      <div class="intro-title">Something is waiting<br>for you, Isra…</div>
+      <div class="intro-sub">it's a little dark right now,<br>but love always finds the light. 🕯️</div>
+      <button class="open-btn" id="openPresentBtn">
+        <span>💌</span> Open your present
+      </button>
+      <p class="hint-text">tap to unwrap</p>
+    </div>
+
+    <!-- SCREEN 2 -->
+    <div id="proposalScreen" class="hidden">
+      <div class="proposal-question" id="propQ">
+        Will you marry me,<br>
+        <span class="proposal-name">Isra</span>? 💫
+      </div>
+      <div class="sparkle-row" id="sparkleRow">✨ 💍 ✨</div>
+
+      <div class="button-game" id="gameArea">
+        <button class="yes-btn-static" id="yesBtn">Yes 💖</button>
+        <button class="no-btn-dodging"  id="noBtn">No</button>
+      </div>
+
+      <div class="counter-message" id="counterDisplay"></div>
+
+      <div id="congratsDiv" class="hidden">
+        <div class="congrats-emoji-row">🎉 💖 🎉</div>
+        <div class="congrats-big">She said YES!</div>
+        <div class="congrats-sub">Isra said yes! 💍</div>
+        <div class="congrats-msg">
+          You've made me the happiest person alive.<br>
+          I can't wait to spend forever with you. ❤️
+        </div>
+        <div class="congrats-rings">💍</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+  (function () {
+    /* ════ PARTICLES ════ */
+    const canvas = document.getElementById('particleCanvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H;
+
+    function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+    addEventListener('resize', resize); resize();
+
+    const EMOJIS = ['❤️','💖','💗','💕','🌸','✨','🌹','💓','💞'];
+    const DCOLS  = ['rgba(180,70,100,','rgba(140,50,80,','rgba(200,90,120,','rgba(245,195,60,'];
+    const LCOLS  = ['rgba(232,86,122,','rgba(245,175,195,','rgba(200,45,95,', 'rgba(245,195,60,'];
+
+    const particles = [];
+
+    function newParticle(cx, cy) {
+      const light = document.body.classList.contains('light-theme');
+      const cols  = light ? LCOLS : DCOLS;
+      return {
+        x: cx !== undefined ? cx : Math.random() * W,
+        y: cy !== undefined ? cy : Math.random() * H + H,
+        size:   5 + Math.random() * 6,
+        vy:    -(0.45 + Math.random() * 0.85),
+        vx:    (Math.random() - 0.5) * 0.4,
+        alpha:  0.12 + Math.random() * 0.42,
+        col:    cols[Math.floor(Math.random() * cols.length)],
+        wob:    Math.random() * Math.PI * 2,
+        wobS:   0.01 + Math.random() * 0.014,
+        emoji:  Math.random() < 0.16 ? EMOJIS[Math.floor(Math.random() * EMOJIS.length)] : null,
+      };
+    }
+
+    for (let i = 0; i < 80; i++) { const p = newParticle(); p.y = Math.random() * H; particles.push(p); }
+
+    function tick() {
+      ctx.clearRect(0, 0, W, H);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.y   += p.vy;
+        p.x   += p.vx + Math.sin(p.wob) * 0.28;
+        p.wob += p.wobS;
+        if (p.y < -24) { particles[i] = newParticle(); continue; }
+        if (p.emoji) {
+          ctx.globalAlpha = p.alpha;
+          ctx.font = `${p.size * 2}px serif`;
+          ctx.fillText(p.emoji, p.x, p.y);
+          ctx.globalAlpha = 1;
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.col + p.alpha + ')';
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    /* ════ DOM ════ */
+    const body           = document.body;
+    const initialScreen  = document.getElementById('initialScreen');
+    const proposalScreen = document.getElementById('proposalScreen');
+    const openBtn        = document.getElementById('openPresentBtn');
+    const yesBtn         = document.getElementById('yesBtn');
+    const noBtn          = document.getElementById('noBtn');
+    const gameArea       = document.getElementById('gameArea');
+    const counterDisplay = document.getElementById('counterDisplay');
+    const congratsDiv    = document.getElementById('congratsDiv');
+
+    /* ════ MESSAGES ════ */
+    const noMessages = [
+      "No",
+      "are you sure? 🥺",
+      "really though?",
+      "please reconsider…",
+      "i'll be devastated 💔",
+      "maybe a misclick?",
+      "try the other one 👀",
+      "i love you so much",
+      "what about yes? ✨",
+      "i have your fave snacks 🍪",
+      "i'll do the dishes forever",
+      "your cat approves of me",
+      "we're literally perfect",
+      "just. say. yes.",
+      "yes is right there →",
+      "i'll make you tea every morning",
+      "still no? 😭",
+      "i'll never stop asking",
+      "we can get a puppy 🐶",
+      "forever starts now…",
+      "i'll share every dessert",
+      "you are my person",
+      "adventures await us 🌍",
+      "my family already loves you",
+      "your smile does something to me 🥺",
+      "i can do this all day 😤",
+      "ok i'm getting creative here",
+      "what if i said pretty please?",
+      "attempt 29… almost there",
+      "alright, you win — but i love you too much 💖"
+    ];
+
+    let clickCount = 0;
+    const MAX = 30;
+    let finalYes = false;
+
+    /* open */
+    openBtn.addEventListener('click', () => {
+      initialScreen.classList.add('hidden');
+      body.classList.add('light-theme');
+      setTimeout(() => { proposalScreen.classList.remove('hidden'); placeNo(); }, 80);
+    });
+
+    /* place no btn */
+    function placeNo() {
+      if (finalYes) return;
+      const aW = gameArea.offsetWidth,  aH = gameArea.offsetHeight;
+      const bW = noBtn.offsetWidth,     bH = noBtn.offsetHeight;
+      if (aW < bW + 20 || aH < bH + 20) return;
+      const l = 10 + Math.random() * (aW - bW - 20);
+      const t = 10 + Math.random() * (aH - bH - 20);
+      noBtn.style.cssText += `left:${l}px;top:${t}px;transform:none;`;
+    }
+
+    function updateNo() {
+      if (clickCount >= MAX) {
+        finalYes = true;
+        noBtn.classList.add('final-yes');
+        noBtn.textContent = 'YES!! 💖';
+        counterDisplay.textContent = '💕 30/30 — now tap YES!';
+      } else {
+        noBtn.textContent = noMessages[clickCount] || 'No';
+        counterDisplay.textContent = clickCount > 0 ? `💔 ${clickCount} / ${MAX} attempts` : '';
+      }
+    }
+
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (finalYes) { triggerYes(); return; }
+      if (clickCount < MAX) clickCount++;
+      placeNo(); updateNo();
+    });
+
+    yesBtn.addEventListener('click', triggerYes);
+
+    function triggerYes() {
+      document.getElementById('propQ').classList.add('hidden');
+      document.getElementById('sparkleRow').classList.add('hidden');
+      gameArea.classList.add('hidden');
+      counterDisplay.classList.add('hidden');
+      congratsDiv.classList.remove('hidden');
+      burst();
+    }
+
+    function burst() {
+      const cx = W / 2, cy = H * 0.5;
+      for (let i = 0; i < 70; i++) {
+        setTimeout(() => {
+          const p = newParticle(cx + (Math.random()-0.5)*180, cy);
+          p.vy    = -(1.6 + Math.random() * 2.8);
+          p.vx    = (Math.random()-0.5) * 2.2;
+          p.alpha = 0.8 + Math.random() * 0.2;
+          p.size  = 7 + Math.random() * 9;
+          p.emoji = ['💖','💗','💕','✨','🌹','💍','🎉'][Math.floor(Math.random()*7)];
+          particles.push(p);
+        }, i * 28);
+      }
+    }
+
+    addEventListener('resize', () => {
+      if (!finalYes && !proposalScreen.classList.contains('hidden')) placeNo();
+    });
+
+    updateNo();
+  })();
+  </script>
+</body>
+</html>
